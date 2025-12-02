@@ -2,6 +2,7 @@ const express = require('express');
 const Anthropic = require('@anthropic-ai/sdk');
 const cors = require('cors');
 require('dotenv').config();
+const { defaultSystemPrompt } = require('./src/systemPrompt');
 
 const app = express();
 app.use(cors());
@@ -13,11 +14,12 @@ const anthropic = new Anthropic({
 
 app.post('/api/chat', async (req, res) => {
   try {
-    const { messages } = req.body;
+    const { messages, system } = req.body;
 
     const message = await anthropic.messages.create({
       model: 'claude-3-haiku-20240307',
       max_tokens: 4096,
+      system: system || defaultSystemPrompt,
       messages: messages,
     });
 
