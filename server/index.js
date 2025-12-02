@@ -15,25 +15,18 @@ app.post('/api/chat', async (req, res) => {
   try {
     const { messages } = req.body;
 
-    const stream = await anthropic.messages.create({
+    const message = await anthropic.messages.create({
       model: 'claude-3-haiku-20240307',
       max_tokens: 4096,
       messages: messages,
-      stream: true,
     });
 
-    res.setHeader('Content-Type', 'text/event-stream');
-    res.setHeader('Cache-Control', 'no-cache');
-    res.setHeader('Connection', 'keep-alive');
-
-    for await (const event of stream) {
-      if (event.type === 'content_block_delta') {
-        res.write(`data: ${JSON.stringify(event.delta)}\n\n`);
-      }
-    }
-
-    res.write('data: [DONE]\n\n');
-    res.end();
+    res.json({
+      content: message.content[0].text,
+      id: message.id,
+      model: message.model,
+      role: message.role,
+    });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
