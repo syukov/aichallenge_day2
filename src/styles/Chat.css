@@ -4,7 +4,7 @@
   height: 100vh;
   max-width: 1200px;
   margin: 0 auto;
-  background: #f5f5f5;
+  background: #1a1a1a;
 }
 
 .chat-header {
@@ -98,16 +98,16 @@
 }
 
 .assistant-message .message-text {
-  background: white;
-  color: #333;
+  background: #2d2d2d;
+  color: #e0e0e0;
   border-bottom-left-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
 .error-message .message-text {
-  background: #fee;
-  color: #c00;
-  border: 1px solid #fcc;
+  background: #3d1f1f;
+  color: #ff6b6b;
+  border: 1px solid #5d2f2f;
 }
 
 .message-timestamp {
@@ -160,21 +160,23 @@
   display: flex;
   gap: 1rem;
   padding: 1.5rem 2rem;
-  background: white;
-  border-top: 1px solid #e0e0e0;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  background: #2d2d2d;
+  border-top: 1px solid #3d3d3d;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
 }
 
 .input-area textarea {
   flex: 1;
   padding: 1rem;
-  border: 2px solid #e0e0e0;
+  border: 2px solid #3d3d3d;
   border-radius: 12px;
   font-size: 1rem;
   font-family: inherit;
   resize: none;
   max-height: 120px;
   transition: border-color 0.3s ease;
+  background: #1a1a1a;
+  color: #e0e0e0;
 }
 
 .input-area textarea:focus {
@@ -183,7 +185,7 @@
 }
 
 .input-area textarea:disabled {
-  background: #f5f5f5;
+  background: #2d2d2d;
   cursor: not-allowed;
 }
 
@@ -213,14 +215,14 @@
 }
 
 .message-list::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #1a1a1a;
 }
 
 .message-list::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #555;
   border-radius: 4px;
 }
 
 .message-list::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #777;
 }
